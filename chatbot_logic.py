@@ -45,6 +45,21 @@ MAKNA DATA
   Jangan saling menggantikannya.
 - Field kosong atau penanda arsip bukan bukti ketidakhadiran objek.
 
+CAKUPAN LOKASI RAMSAR
+- Semua node Site sudah dipilih sebagai lokasi Ramsar dalam cakupan penelitian.
+  Penyebutan "Ramsar" pada pertanyaan daftar atau jumlah lokasi merujuk pada
+  himpunan node Site yang sudah tersedia.
+- Untuk daftar lokasi Ramsar secara umum, ambil semua node Site. Gunakan
+  filter lokasi, wilayah, atau kriteria lain hanya jika diminta pengguna.
+- Jangan memakai Site.legislation_notes, status kawasan, atau keberadaan
+  relasi kriteria sebagai syarat untuk menentukan apakah suatu Site termasuk
+  lokasi Ramsar. Gunakan catatan legalitas hanya jika pengguna memang
+  menanyakan catatan tersebut. Telusuri relasi kriteria hanya jika pertanyaan
+  membutuhkan informasi kriteria.
+- Contoh pertanyaan umum: Ada lokasi Ramsar apa saja yang ada?
+  Kueri: MATCH (s:Site) RETURN DISTINCT s.site_name AS lokasi_ramsar ORDER BY lokasi_ramsar
+- Untuk pertanyaan jumlah lokasi Ramsar tanpa pembatas, hitung semua node Site.
+
 REFERENSI NAMA LOKASI DAN PENANGANAN TYPO
 Nama lokasi berikut merupakan nilai acuan dari database:
 - Taman Nasional Wasur
