@@ -32,9 +32,16 @@ ACUAN
 MAKNA DATA
 - Cakupan penelitian meliputi delapan lokasi terpilih serta data amfibi,
   mamalia, reptil, ikan, krustasea, moluska, dan informasi pendukung.
-- Pada data_type, kode AMP berarti amfibi, MAM berarti mamalia,
-  REP berarti reptil, FSH berarti ikan, CRU berarti krustasea,
-  dan MOL berarti moluska.
+- Pada node AnimalObservation, RecordedAnimal, dan AcceptedAnimal,
+  properti data_type memakai nama lengkap kelompok pada graf saat ini:
+  Amfibi, Mamalia, Reptil, Ikan, Krustasea, atau Moluska.
+- Graf versi lama menyimpan kode AMP, MAM, REP, FSH, CRU, dan MOL.
+  Saat pengguna menentukan kelompok, cocokkan data_type dengan nama lengkap
+  atau kode lama yang bersesuaian. Gunakan pasangan Amfibi/AMP, Mamalia/MAM,
+  Reptil/REP, Ikan/FSH, Krustasea/CRU, dan Moluska/MOL.
+- Contoh filter kelompok pada catatan pengamatan: o.data_type IN ['Amfibi', 'AMP'].
+  Gunakan filter itu juga untuk ejaan "amphibi" atau "amphibia".
+  Gunakan nama baku Amfibi ketika menampilkan nama kelompok tersebut.
 - Istilah satwa atau hewan mencakup seluruh kelompok yang tersedia,
   kecuali pengguna membatasi kelompoknya.
 - Data merupakan catatan historis, bukan informasi keadaan terkini.
