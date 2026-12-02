@@ -30,8 +30,11 @@ def tampilkan_pembuka():
     with st.chat_message("assistant"):
         st.markdown(
             "Halo! Saya bisa membantu Anda menelusuri catatan historis "
-            "Wetland Database (WDB). Pilih contoh di bawah atau tulis "
-            "pertanyaan Anda sendiri."
+            "Wetland Database (WDB) untuk delapan lokasi Ramsar.\n\n"
+            "Anda bisa mencari informasi lokasi, status kawasan, habitat, "
+            "pengamatan satwa, survei, kondisi fisik, dan pustaka. "
+            "Informasi yang tersedia bisa berbeda untuk tiap lokasi.\n\n"
+            "Pilih contoh di bawah atau tulis pertanyaan Anda sendiri."
         )
         for nomor, contoh in enumerate(CONTOH_PERTANYAAN, start=1):
             if st.button(contoh, key=f"contoh_{nomor}"):
@@ -82,6 +85,17 @@ def main():
     st.set_page_config(page_title="Chatbot WDB", page_icon="🌿", layout="wide")
     st.title("🌿 Chatbot WDB")
     st.caption("Pencarian arsip lahan basah tentang lokasi terpilih, satwa, habitat, dan referensi.")
+
+    with st.sidebar.popover("Panduan penggunaan", width="stretch"):
+        st.markdown(
+            "1. Ketik pertanyaan dalam bahasa Indonesia di kolom chat "
+            "atau pilih salah satu contoh di halaman awal.\n"
+            "2. Sebutkan nama kawasan dan informasi yang dicari. "
+            "Tambahkan tahun atau kelompok satwa jika diperlukan.\n"
+            "3. Tulis pertanyaan lanjutan secara lengkap. "
+            "Chatbot memproses setiap pertanyaan secara mandiri.\n\n"
+            "Jawaban mengikuti catatan historis yang tersedia dalam arsip WDB."
+        )
 
     try:
         cypher_chain, qa_chain, graph = siapkan_chatbot()
