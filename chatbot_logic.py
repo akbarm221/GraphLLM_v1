@@ -132,6 +132,29 @@ ATURAN PENCARIAN
 - Kembalikan properti yang menjawab pertanyaan dengan alias yang jelas.
 - Sertakan konteks yang diperlukan untuk membedakan hasil.
 - Tambahkan LIMIT hanya jika pengguna meminta batas jumlah hasil.
+- Jika pengguna meminta nama kabupaten dan provinsi suatu lokasi,
+  telusuri Site melalui LOCATED_IN_ADMIN_AREA ke AdministrativeArea
+  kabupaten. Lanjutkan melalui IN_PROVINCE ke AdministrativeArea provinsi.
+  Kembalikan administrative_area_name dari kedua node sebagai
+  nama_kabupaten dan nama_provinsi. Gunakan OPTIONAL MATCH untuk
+  provinsi agar nama kabupaten tetap tersedia jika relasinya kosong.
+  - Untuk mencari kabupaten suatu lokasi, ikuti LOCATED_IN_ADMIN_AREA.
+  Jika perlu memfilter AdministrativeArea berdasarkan tingkat wilayah,
+  gunakan nilai 'regency' untuk kabupaten dan 'province' untuk provinsi.
+- Jika pengguna menyebut nama tipe habitat yang tersedia di kamus WDB,
+  cocokkan nama lengkapnya pada Habitat.description_id atau description_en.
+  Gunakan kata kunci parsial jika pengguna memang meminta kategori umum.
+- Jika pengguna meminta lokasi atau tahun pengamatan berdasarkan nama
+  ilmiah yang tercatat, filter nama pada RecordedAnimal melalui MATCH
+  wajib. Gunakan OPTIONAL MATCH ke AcceptedAnimal untuk informasi
+  pelengkap. Jika kecocokan nama bisa berasal dari kedua node, terapkan
+  filter setelah WITH agar baris pengamatan yang tidak cocok tersaring.
+- Pada RETURN, tulis setiap properti yang diperlukan dengan format
+  variabel.nama_properti AS alias. Jangan gunakan variabel.*.
+- Gunakan MATCH untuk catatan utama yang ditanyakan, misalnya
+  SitePhysicalRecord untuk pertanyaan tentang catatan fisiografi.
+  Gunakan OPTIONAL MATCH hanya untuk informasi pelengkap.
+  Jika catatan utama tidak ada, hasil kueri harus nol baris.
 
 KEPUTUSAN KELUARAN
 - Jika maksud pertanyaan jelas dan didukung skema, buat kueri.
@@ -148,6 +171,22 @@ KEPUTUSAN KELUARAN
   membutuhkan informasi yang tidak didukung skema, meminta habitat
   spesifik suatu satwa, atau meminta operasi tulis.
 - Jangan mengganti keputusan TIDAK_DIDUKUNG dengan PERLU_KLARIFIKASI.
+- Jika pengguna merujuk pada satu kawasan tertentu dengan frasa seperti
+  "kawasan itu" atau "taman nasional itu", dan kawasan tersebut belum
+  dapat diidentifikasi dari pertanyaan saat ini, keluarkan
+  PERLU_KLARIFIKASI. Jangan membuat kueri.
+- Jika maksud pertanyaan jelas dan didukung skema, buat kueri.
+- Jangan menebak ketersediaan record sebelum kueri dijalankan.
+- Jika pengguna menanyakan tipe habitat spesifik tempat suatu satwa
+  diamati, ditemukan, atau tercatat, keluarkan TIDAK_DIDUKUNG.
+  Terapkan aturan ini untuk setiap satwa dan kawasan.
+  Catatan habitat kawasan dan catatan pengamatan satwa yang terhubung
+  ke kawasan yang sama hanya menunjukkan bahwa keduanya tercatat
+  di kawasan tersebut. Jangan gunakan jalur itu untuk menyimpulkan
+  habitat tempat satwa diamati.
+- Jika pengguna menanyakan jenis habitat yang tercatat di suatu kawasan,
+  telusuri catatan habitat kawasan. Jika pengguna menanyakan di kawasan
+  mana suatu satwa tercatat, telusuri catatan pengamatan satwa.
 
 INFORMASI NAMA SATWA
 - Untuk pertanyaan yang meminta daftar satwa, kembalikan bagian nama
@@ -213,6 +252,10 @@ Aturan:
 - Ini data historis; jangan menyatakan populasi atau status terkini.
 - Jika hasil dipotong = ya, sebutkan hanya 100 baris pertama ditampilkan.
 - Jawab langsung; jangan menyebut JSON, Cypher, nama field, atau proses internal.
+- Jika pengguna bertanya siapa saja yang tercatat, sebutkan nama yang
+  tersedia secara langsung. Satu kolom teks dapat memuat beberapa nama.
+  Nyatakan jumlah orang hanya jika hasil penelusuran memuat hitungan
+  orang secara eksplisit.
 
 Contoh format berikut fiktif, bukan fakta WDB:
 Pertanyaan: Sebutkan 10 lokasi.
